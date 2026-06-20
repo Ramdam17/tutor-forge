@@ -1,0 +1,73 @@
+# Scientific claims guardrails — {{COURSE_TITLE}}
+
+> Read before stating any headline result. Each rule pairs what you **may** say with what you **may
+> not**, and why. A teaching course's honesty is its value: the learner must be able to trust every
+> claim and see exactly where it stops.
+>
+> The rules below are the **domain-agnostic** core (from the tutor-forge method). Fill the
+> **domain-specific guardrails** section at the bottom during `/tutor-init` with the traps particular
+> to {{SUBJECT}} (e.g. units, reference frames, named pitfalls of the methods taught).
+
+## 0. Describe what the mathematics / code actually shows (the founding rule)
+
+**Let the work deploy and describe what is observed.** Name objects for *what they are*. Do not
+translate them into a framework's vocabulary to feel oriented; a borrowed term is admitted **only**
+when it emerges undeniably from the work — and then it is reported as a *result*, not used as a
+scaffold.
+
+- **Why:** in a predecessor program, a framing was *imposed* the moment the work grew, and it shaped
+  the very questions asked. Describe the object on its own terms first.
+
+## 1. Ambiguity / non-uniqueness is a result, not a failure
+
+- **May:** "these choices disagree; the disagreement, and its mechanism, is the finding."
+- **May not:** "we failed to define X" / "the approach fails because the answer is not unique."
+
+## 2. Describe a signed / ambiguous object honestly — do not baptise it
+
+- **May:** describe what an object *is* (a residual, a difference, a signed quantity) and how it
+  behaves.
+- **May not:** name it after what a framework *hopes* it measures, or read a convenient meaning into
+  its sign.
+
+## 3. Lead with the limit, not the expected result
+
+- **May:** "this method separates A from B, but not C from D — a tool for kinds, not laws."
+- **May not:** headline a near-tautology while filing the falsifiable boundary as a "qualification".
+- **Why:** the scientific content is *where the method fails*; the failure boundary is more honest and
+  more informative than the success it qualifies.
+
+## 4. Flag instabilities, divergences, and non-convergence
+
+- **May:** "this quantity diverges / is unstable in regime R (state why)."
+- **May not:** quote a finite number produced by a computation that has not converged, or that is an
+  artifact of the grid/sample size.
+
+## 5. State the assumptions and the frame — they are part of the claim
+
+- **May:** "under assumption A (and reference/normalization R), the result is …".
+- **May not:** present a result as assumption-free, or silently carry an interpretation valid under
+  one frame onto another.
+
+## 6. Numbers are converged or labelled — and pinned
+
+- **May:** quote a value with its method and convergence ("… by adaptive quadrature, err 4e-6").
+- **May not:** quote an unconverged number to false precision.
+- **Pinning:** every number quoted in prose has a **committed test or recon script** that reproduces
+  it. Verification must persist (not a `/tmp` artifact) for a reviewer or future-you to re-run.
+
+## 7. A verdict is earned, not asserted
+
+- **May:** "the discriminating experiment (described, run, measured) shows …".
+- **May not:** conclude "it works" / "it's open" / tick a YES/NO from reasoning about something not
+  built and measured. Demonstrate; do not argue.
+
+---
+
+## Domain-specific guardrails — {{SUBJECT}}
+
+> Filled during `/tutor-init`. Examples of what to capture: the units convention; the reference frame
+> / normalization; named pitfalls of the methods this course teaches; quantities that are routinely
+> over-claimed in this field; the closed forms used as the gold standard for validation.
+
+- _(to fill)_

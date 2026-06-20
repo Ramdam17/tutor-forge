@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Scratch
+scratch/
+*.local

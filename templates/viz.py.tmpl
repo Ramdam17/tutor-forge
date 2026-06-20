@@ -1,0 +1,77 @@
+"""Course plotting style — the single place the visual charter is defined.
+
+A clean, high-contrast light style with soft pastel accents, so figures read well both in notebooks
+and when exported. Colours come from :mod:`{{PACKAGE}}.colors` (single source of truth) — never
+hardcode hex here or in notebooks.
+
+When to use
+-----------
+Call :func:`use_course_style` once near the top of every notebook. Use :func:`new_figure` for a
+charter-sized axes. **Domain-specific plot helpers belong here too** — add them as the course grows
+(e.g. a decision-boundary plot for an ML course, a Bloch-sphere plot for a quantum course), each
+drawing its colours from :mod:`{{PACKAGE}}.colors`.
+"""
+
+from __future__ import annotations
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+
+from {{PACKAGE}}.colors import COLORS
+
+_STYLE: dict[str, object] = {
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+    "savefig.facecolor": "white",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.edgecolor": COLORS["grid"],
+    "axes.grid": True,
+    "grid.color": COLORS["grid"],
+    "grid.linewidth": 0.6,
+    "text.color": COLORS["text"],
+    "axes.labelcolor": COLORS["text"],
+    "axes.titlesize": 14,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 12,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 11,
+    "legend.frameon": False,
+    "figure.dpi": 110,
+    "savefig.dpi": 200,
+    "savefig.bbox": "tight",
+}
+
+
+def use_course_style() -> None:
+    """Apply the course's matplotlib style globally (idempotent).
+
+    Examples
+    --------
+    >>> from {{PACKAGE}} import viz
+    >>> viz.use_course_style()
+    """
+    mpl.rcParams.update(_STYLE)
+
+
+def new_figure(width: float = 6.5, height: float = 5.0) -> tuple[plt.Figure, plt.Axes]:
+    """Return a (figure, axes) at charter proportions.
+
+    A thin convenience so every notebook opens figures the same size without repeating the call.
+
+    Parameters
+    ----------
+    width, height : float
+        Figure size in inches.
+
+    Returns
+    -------
+    (matplotlib.figure.Figure, matplotlib.axes.Axes)
+
+    Examples
+    --------
+    >>> from {{PACKAGE}} import viz
+    >>> fig, ax = viz.new_figure()
+    """
+    return plt.subplots(figsize=(width, height))

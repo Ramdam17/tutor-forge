@@ -1,0 +1,106 @@
+# Build workflow — the module → notebook loop
+
+The single procedure for building {{COURSE_TITLE}}. It is designed to be **compaction-safe**: at any
+moment, `docs/STATE.md` + the active plan under `docs/plans/` hold everything needed to resume. If
+this document and your memory disagree, **these files win**.
+
+## The three durable artifacts
+
+| Artifact | Holds | Updated |
+|---|---|---|
+| `docs/STATE.md` | the live position: current module, notebook, phase, **next concrete action**, active branch, active plan | at **every** phase transition |
+| `docs/plans/module_NN_Name.md` | the validated module plan (concept tour → the notebook list, roles, prerequisites) | when the module plan is drafted / revised / approved |
+| `docs/plans/NN_Name__MM_title.md` | the validated notebook plan (cell-by-cell intent) | when the notebook plan is drafted / revised / approved |
+
+`STATE.md` is written to disk at every transition and committed alongside the next plan/notebook
+commit — or on its own before a `git switch`, so the working tree is clean and the branch carries the
+current position.
+
+## Phase vocabulary (the value in `STATE.md`)
+
+```
+idle                     between modules; nothing in progress
+module-plan              drafting/iterating the module plan (plan mode)
+module-plan-review       reviewers passing over the module plan
+module-plan-approved     module plan validated by Rémy; ready to plan notebook 1
+notebook-plan            drafting/iterating a notebook plan (plan mode)
+notebook-plan-approved   notebook plan validated by Rémy; ready to build
+notebook-build           building the notebook
+notebook-review          reviewers passing over the built notebook
+notebook-revise          applying review modifications
+notebook-visual-check    awaiting Rémy's visual validation of the executed notebook
+notebook-commit          doc update + clear outputs + guards + commit + merge to module
+module-merge             module complete; merging module → main
+```
+
+## Branch & history model
+
+- Module branch off `main`: `module/NN_Name` (e.g. `module/01_Foo`).
+- Notebook branch off the **module** branch: `notebook/NN_Name__MM_title`.
+- `notebook → module`: keep the notebook's commits (no squash).
+- `module → main`: **`--no-ff` merge commit** — preserves per-notebook history; each module is a
+  visible unit.
+- Never force-push `main`. **Working-tree hygiene:** commit pending `STATE.md` / plan changes before
+  any `git switch` — they are tracked files.
+
+## Module loop
+
+1. **Open the module.** `git switch main && git switch -c module/NN_Name`. Set `STATE.md`: module =
+   NN_Name, phase = `module-plan`, next action = "draft module plan in plan mode".
+2. **Plan (plan mode).** `tutor-plan-module`: run the **concept tour** — list *every* concept the
+   module touches — then split into concept notebooks and the integration / demanding-case
+   notebook(s). For each planned notebook: id `MM_snake_title`, one-line objective, prerequisites,
+   what it builds. Cross-check `docs/course_map.md`; refine it if coverage changes.
+3. **Review the plan.** Phase = `module-plan-review`. Dispatch BOTH `@domain-expert-reviewer` and
+   `@pedagogy-reviewer` on the module plan (share the draft inline). Apply fixes until no BLOCK.
+4. **Validate & persist.** Present via ExitPlanMode; Rémy approves. **On approval, write
+   `docs/plans/module_NN_Name.md` and commit it**; set phase = `module-plan-approved`.
+
+## Notebook loop (repeat for each notebook in the module)
+
+1. **Open the notebook.** `git switch module/NN_Name && git switch -c notebook/NN_Name__MM_title`.
+   Set `STATE.md`: notebook = MM_title, phase = `notebook-plan`, active branch, next action.
+2. **Plan (plan mode).** `tutor-plan-notebook`: the cell-by-cell intent following
+   `docs/notebook_template.md` (header, recap, body sections with intuition → implementation →
+   "Read the figure", Your turn, What you built, References).
+3. **Validate the notebook plan.** Present via ExitPlanMode; Rémy approves. **On approval, write and
+   commit** `docs/plans/NN_Name__MM_title.md`. Phase = `notebook-plan-approved`. (No reviewer gate
+   here — the notebook plan is validated by Rémy alone; reviewers return at the built-notebook stage.)
+4. **Build.** Phase = `notebook-build`. Create the `.ipynb`. One concept; by hand before library;
+   charter colours from `{{PACKAGE}}.colors`; seeds fixed; every figure followed by a "Read the
+   figure" paragraph; everything in {{LANGUAGE}}.
+5. **Review.** Phase = `notebook-review`. `tutor-review` dispatches BOTH reviewers. A notebook passes
+   only when **both** return no BLOCK.
+6. **Revise.** Phase = `notebook-revise`. Apply the fixes. Re-review if a BLOCK was raised.
+7. **Visual check.** Phase = `notebook-visual-check`. Rémy runs and visually validates the executed
+   notebook. Iterate until agreed. (Do not commit before this validation.)
+8. **End-of-notebook doc update + commit** (phase = `notebook-commit`) — run the checklist below,
+   commit on the notebook branch, then `git switch module/NN_Name && git merge notebook/NN_Name__MM_title`
+   (fast-forwards). Update `STATE.md` to the next notebook, or to `module-merge` if this was the last.
+
+### End-of-notebook checklist (before the commit)
+
+- [ ] **Clear all outputs** from the notebook.
+- [ ] `uv run python scripts/check_no_hardcoded_hex.py` passes.
+- [ ] `uv run python scripts/check_notebook_hygiene.py` passes (output-free; warnings reviewed).
+- [ ] `uv run python scripts/gen_llms_txt.py "{{COURSE_TITLE}}"` re-run (the machine index).
+- [ ] `uv run pytest` green (if the notebook added/changed any `src/` code).
+- [ ] `docs/course_map.md` reflects what was actually built; `docs/common_errors.md` extended if a new
+      intuition trap surfaced.
+- [ ] `docs/STATE.md` updated.
+- [ ] Both reviewers passed (no BLOCK) and Rémy validated visually.
+- [ ] Commit: `feat(NN_name): notebook MM — <title>`, then merge into the module branch.
+
+## Module close
+
+- Phase = `module-merge`. Ensure every notebook is merged into the module branch and `llms.txt` is
+  current. Merge `module → main` with a `--no-ff` merge commit (each module a visible unit), or open a
+  PR if `main` is protected. Set `STATE.md`: phase = `idle`, next action = "open module (NN+1)".
+
+## Compaction-resume protocol
+
+On any session start, after a compaction, or after `/clear`:
+1. Read `docs/STATE.md` → note module, notebook, **phase**, **next concrete action**, active branch.
+2. `git status` / `git branch --show-current` to confirm you are on the active branch.
+3. Read the active plan named in `STATE.md`.
+4. Resume **exactly** at the named next action. Do not restart an earlier phase.

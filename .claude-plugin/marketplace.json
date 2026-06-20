@@ -1,0 +1,14 @@
+{
+  "name": "tutor-forge-marketplace",
+  "owner": { "name": "Rémy Ramadour" },
+  "metadata": {
+    "description": "Single-plugin marketplace hosting tutor-forge — the rigorous-tutorial fabric."
+  },
+  "plugins": [
+    {
+      "name": "tutor-forge",
+      "source": "./",
+      "description": "Turn a subject or a cloned repo into a rigorous, appropriation-grade notebook course."
+    }
+  ]
+}

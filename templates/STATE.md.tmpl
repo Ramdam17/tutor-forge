@@ -1,0 +1,24 @@
+# STATE — where the course build is right now
+
+> The compaction lifeline. Update this at **every** phase transition. On any session start / after a
+> compaction, read this first, then `docs/WORKFLOW.md`, then the active plan. Phase vocabulary lives
+> in `docs/WORKFLOW.md`.
+
+| Field | Value |
+|---|---|
+| Current module | — (none yet) |
+| Current notebook | — (none yet) |
+| Phase | `idle` |
+| Active branch | `main` |
+| Active plan | — |
+| Next concrete action | **Plan module 01** — run `tutor-plan-module` (plan mode): concept tour over the first module, then the notebook list. See `docs/course_map.md` for the planned module order. |
+
+## Notes / blockers
+
+- Course scaffolded by tutor-forge on {{DATE}} ({{SOURCE_MODE}} mode{{SOURCE_REPO_SUFFIX}}).
+- Subject: {{SUBJECT}}
+- Audience: {{AUDIENCE}}
+
+## Progress log (most recent first)
+
+- **Course scaffolded.** `CLAUDE.md`, `AGENTS.md`, `docs/{WORKFLOW,notebook_template,course_map,common_errors,scientific_claims_guardrails,LESSONS}.md`, the `{{PACKAGE}}` charter (`colors`/`viz`), and the guard scripts are in place. `course_map.md` holds the proposed module list; nothing is built yet. Next: open module 01 and run its concept tour.

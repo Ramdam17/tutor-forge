@@ -1,0 +1,7 @@
+{
+  "name": "tutor-forge",
+  "version": "0.1.0",
+  "description": "A reusable method and toolchain for turning a subject — or a cloned repository — into a rigorous, appropriation-grade course of notebooks. Ports a house style converged across several independently-built courses into one installable plugin.",
+  "author": { "name": "Rémy Ramadour" },
+  "keywords": ["tutorial", "course", "pedagogy", "notebooks", "scaffolding", "appropriation"]
+}
